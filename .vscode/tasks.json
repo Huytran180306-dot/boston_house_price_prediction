@@ -1,0 +1,48 @@
+{
+  // Terminal → Run Task... (hoặc Ctrl+Shift+B để chạy pipeline)
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Cài đặt môi trường (.venv + requirements)",
+      "type": "shell",
+      "windows": { "command": ".\\scripts\\setup_env.bat" },
+      "linux": { "command": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt" },
+      "osx": { "command": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Chạy toàn bộ pipeline",
+      "type": "shell",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe main.py" },
+      "linux": { "command": ".venv/bin/python main.py" },
+      "osx": { "command": ".venv/bin/python main.py" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Chạy nhanh (--quick)",
+      "type": "shell",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe main.py --quick" },
+      "linux": { "command": ".venv/bin/python main.py --quick" },
+      "osx": { "command": ".venv/bin/python main.py --quick" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Chạy kiểm thử (pytest)",
+      "type": "shell",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m pytest -v" },
+      "linux": { "command": ".venv/bin/python -m pytest -v" },
+      "osx": { "command": ".venv/bin/python -m pytest -v" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dự đoán dữ liệu mẫu",
+      "type": "shell",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m src.predict --input data/sample/sample_houses.csv --model all" },
+      "linux": { "command": ".venv/bin/python -m src.predict --input data/sample/sample_houses.csv --model all" },
+      "osx": { "command": ".venv/bin/python -m src.predict --input data/sample/sample_houses.csv --model all" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  // Nhấn F5 (Run and Debug) rồi chọn một cấu hình bên dưới
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Chạy toàn bộ pipeline (main.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": { "PYTHONUTF8": "1" }
+    },
+    {
+      "name": "2. Chạy nhanh (main.py --quick)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "args": ["--quick"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": { "PYTHONUTF8": "1" }
+    },
+    {
+      "name": "3. Dự đoán dữ liệu mẫu (src.predict)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.predict",
+      "args": ["--input", "data/sample/sample_houses.csv", "--model", "all"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": { "PYTHONUTF8": "1" }
+    },
+    {
+      "name": "4. Chạy file Python đang mở",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": { "PYTHONUTF8": "1" }
+    }
+  ]
+}

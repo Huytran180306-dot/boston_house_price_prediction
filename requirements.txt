@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------------------
+# Thư viện cần thiết (Python >= 3.10, khuyến nghị 3.12). Cài đặt:
+#     python -m pip install -r requirements.txt
+# Trên Windows, gói `torch` từ PyPI là bản CPU – đủ cho MLP nhỏ của project này.
+# ---------------------------------------------------------------------------
+
+# Tính toán & dữ liệu
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+
+# Học máy
+scikit-learn>=1.4
+torch>=2.2
+
+# Trực quan hoá
+matplotlib>=3.10
+seaborn>=0.13
+
+# Tiện ích
+pyyaml>=6.0
+joblib>=1.3
+
+# Notebook (chạy file .ipynb trong VS Code)
+ipykernel>=6.29
+
+# Kiểm thử
+pytest>=8.0

@@ -1,0 +1,143 @@
+{
+  "created_at": "2026-11-27T03:43:12",
+  "runtime_s": 101.2,
+  "quick_mode": false,
+  "target": "MEDV",
+  "features": [
+    "CRIM",
+    "ZN",
+    "INDUS",
+    "CHAS",
+    "NOX",
+    "RM",
+    "AGE",
+    "DIS",
+    "RAD",
+    "TAX",
+    "PTRATIO",
+    "B",
+    "LSTAT"
+  ],
+  "n_train": 404,
+  "n_test": 102,
+  "model_files": {
+    "mlp": "mlp.joblib",
+    "linear_regression": "linear_regression.joblib",
+    "decision_tree": "decision_tree.joblib",
+    "random_forest": "random_forest.joblib"
+  },
+  "best_model": "random_forest",
+  "best_model_selection": "CV RMSE trung bình nhỏ nhất trên tập train",
+  "best_params": {
+    "mlp": {
+      "dropout": 0.0,
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "learning_rate": 0.001
+    },
+    "linear_regression": {},
+    "decision_tree": {
+      "max_depth": 6,
+      "min_samples_leaf": 4,
+      "min_samples_split": 10
+    },
+    "random_forest": {
+      "max_depth": null,
+      "max_features": 0.5,
+      "min_samples_leaf": 1
+    }
+  },
+  "mlp": {
+    "best_epoch": 76,
+    "epochs_run": 116,
+    "n_parameters": 3009
+  },
+  "test_metrics": {
+    "mlp": {
+      "MSE": 17.3752,
+      "RMSE": 4.1684,
+      "MAE": 2.2728,
+      "MAPE": 9.8607,
+      "R2": 0.8298,
+      "predict_ms": 4.1704
+    },
+    "linear_regression": {
+      "MSE": 26.7675,
+      "RMSE": 5.1737,
+      "MAE": 3.2435,
+      "MAPE": 13.1423,
+      "R2": 0.7378,
+      "predict_ms": 3.7928
+    },
+    "decision_tree": {
+      "MSE": 31.8291,
+      "RMSE": 5.6417,
+      "MAE": 3.3822,
+      "MAPE": 16.3537,
+      "R2": 0.6883,
+      "predict_ms": 3.0356
+    },
+    "random_forest": {
+      "MSE": 18.6621,
+      "RMSE": 4.32,
+      "MAE": 2.3179,
+      "MAPE": 9.9752,
+      "R2": 0.8172,
+      "predict_ms": 66.4185
+    }
+  },
+  "cv_summary": {
+    "mlp": {
+      "RMSE_mean": 3.4095,
+      "RMSE_std": 0.3789,
+      "MAE_mean": 2.4602,
+      "MAE_std": 0.2485,
+      "R2_mean": 0.8444,
+      "R2_std": 0.0623,
+      "fit_time_s_mean": 0.5865,
+      "fit_time_s_std": 0.1879
+    },
+    "linear_regression": {
+      "RMSE_mean": 4.1693,
+      "RMSE_std": 0.3252,
+      "MAE_mean": 3.1026,
+      "MAE_std": 0.1848,
+      "R2_mean": 0.778,
+      "R2_std": 0.0194,
+      "fit_time_s_mean": 0.0084,
+      "fit_time_s_std": 0.0007
+    },
+    "decision_tree": {
+      "RMSE_mean": 4.108,
+      "RMSE_std": 0.8584,
+      "MAE_mean": 2.7536,
+      "MAE_std": 0.411,
+      "R2_mean": 0.7868,
+      "R2_std": 0.0521,
+      "fit_time_s_mean": 0.0088,
+      "fit_time_s_std": 0.0004
+    },
+    "random_forest": {
+      "RMSE_mean": 3.1878,
+      "RMSE_std": 0.3582,
+      "MAE_mean": 2.2115,
+      "MAE_std": 0.2824,
+      "R2_mean": 0.8711,
+      "R2_std": 0.0076,
+      "fit_time_s_mean": 0.2909,
+      "fit_time_s_std": 0.0295
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  }
+}

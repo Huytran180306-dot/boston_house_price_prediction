@@ -1,0 +1,52 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ---------- Môi trường ảo ----------
+.venv/
+venv/
+env/
+.conda/
+
+# ---------- Công cụ ----------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------- Sản phẩm sinh ra khi chạy (tái tạo bằng `python main.py`) ----------
+# Mô hình đã huấn luyện có thể nặng (Random Forest ~10 MB) → không đưa lên git
+models/*
+!models/.gitkeep
+!models/README.md
+# Dữ liệu sau khi chia train/test
+data/processed/*
+!data/processed/.gitkeep
+# Log và kết quả dự đoán tạm
+logs/
+reports/predictions*.csv
+
+# ---------- Hệ điều hành / editor ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# ---------- File nén tạm ----------
+*.zip
+
+# ---------- Bí mật ----------
+.env
+*.key

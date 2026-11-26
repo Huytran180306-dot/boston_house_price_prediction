@@ -1,0 +1,17 @@
+# Chuẩn hoá xuống dòng LF cho mọi file văn bản (đồng nhất giữa Windows / macOS / Linux)
+* text=auto eol=lf
+
+# Script Windows cần CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# File nhị phân
+*.png binary
+*.jpg binary
+*.pt binary
+*.joblib binary
+*.pkl binary
+
+# GitHub: thống kê ngôn ngữ chính xác (notebook không lấn át Python)
+*.ipynb linguist-documentation

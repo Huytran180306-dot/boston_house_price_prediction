@@ -1,0 +1,36 @@
+{
+  // Trình thông dịch: môi trường ảo .venv của project (tạo bằng scripts\setup_env.bat)
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.extraPaths": ["${workspaceFolder}"],
+
+  // Kiểm thử bằng pytest trong tab Testing
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+
+  // Notebook chạy với thư mục gốc là thư mục project → import `src` và đường dẫn data/ hoạt động
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+
+  // Hiển thị tiếng Việt đúng trong terminal Windows
+  "terminal.integrated.env.windows": {
+    "PYTHONUTF8": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+
+  // Định dạng file thống nhất
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.rulers": [100],
+  "[python]": {
+    "editor.tabSize": 4
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true,
+    "**/.ipynb_checkpoints": true
+  }
+}

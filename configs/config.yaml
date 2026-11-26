@@ -1,0 +1,123 @@
+# =============================================================================
+#  CẤU HÌNH THÍ NGHIỆM – Dự đoán giá nhà Boston (MLP PyTorch vs. mô hình truyền thống)
+#  Mọi đường dẫn, tỉ lệ chia dữ liệu và siêu tham số đều đặt tại đây để dễ thay đổi
+#  và tái lập kết quả. Đường dẫn tương đối được tính từ thư mục gốc của project.
+# =============================================================================
+
+seed: 42                      # hạt giống ngẫu nhiên dùng chung cho numpy / torch / sklearn
+torch_num_threads: 1          # MLP nhỏ chạy nhanh và ổn định nhất với 1 luồng CPU
+
+paths:
+  raw_data: data/raw/BostonHousing.csv
+  processed_dir: data/processed
+  models_dir: models
+  figures_dir: reports/figures
+  metrics_dir: reports/metrics
+  logs_dir: logs
+
+# -----------------------------------------------------------------------------
+# 1. Dữ liệu
+# -----------------------------------------------------------------------------
+data:
+  target: MEDV                # giá nhà trung vị (nghìn USD)
+  drop_features: []           # ví dụ ["B"] để bỏ cột B (xem ghi chú đạo đức trong data/README.md)
+  remove_censored_target: false   # true: bỏ 16 dòng MEDV = 50.0 (giá trị bị chặn trên khi thu thập)
+  test_size: 0.2              # 20% dữ liệu giữ riêng làm tập kiểm tra (test), chỉ dùng 1 lần ở cuối
+  stratify_bins: 5            # chia tầng theo 5 khoảng phân vị của MEDV để train/test có phân phối giá giống nhau
+
+# -----------------------------------------------------------------------------
+# 2. Tiền xử lý & đặc trưng (fit trên tập train, áp dụng cho test → không rò rỉ dữ liệu)
+# -----------------------------------------------------------------------------
+preprocessing:
+  log_transform: [CRIM, LSTAT]    # log1p cho đặc trưng lệch phải mạnh (chỉ dùng cho cột không âm)
+  imputer_strategy: median        # điền giá trị thiếu (dữ liệu gốc không thiếu, nhưng dữ liệu mới có thể thiếu)
+  scaler: standard                # standard | minmax | robust
+
+# -----------------------------------------------------------------------------
+# 3. Kiểm định chéo (dùng cho tinh chỉnh siêu tham số và đánh giá độ ổn định)
+# -----------------------------------------------------------------------------
+cv:
+  n_splits: 5
+  scoring: neg_root_mean_squared_error   # tối ưu theo RMSE
+
+# -----------------------------------------------------------------------------
+# 4. Mô hình. `params` = tham số cố định; `param_grid` = lưới GridSearchCV (để trống = không tinh chỉnh)
+# -----------------------------------------------------------------------------
+models:
+  mlp:
+    enabled: true
+    params:
+      hidden_layers: [128, 64]
+      activation: relu            # relu | leaky_relu | gelu | tanh
+      dropout: 0.1
+      batch_norm: false
+      learning_rate: 0.001
+      weight_decay: 0.0001        # L2 regularization
+      batch_size: 32
+      max_epochs: 500
+      patience: 40                # early stopping: dừng nếu val loss không giảm sau 40 epoch
+      val_fraction: 0.15          # tách 15% tập train làm validation cho early stopping
+      loss: mse                   # mse | huber
+      scale_target: true          # chuẩn hoá MEDV khi huấn luyện, đổi ngược khi dự đoán
+      random_state: 42
+    param_grid:
+      hidden_layers: [[64, 32], [128, 64], [128, 64, 32]]
+      dropout: [0.0, 0.1]
+      learning_rate: [0.001, 0.003]
+
+  linear_regression:
+    enabled: true
+    params: {}
+    param_grid: {}
+
+  decision_tree:
+    enabled: true
+    params:
+      random_state: 42
+    param_grid:
+      max_depth: [3, 4, 5, 6, 8, 10, null]
+      min_samples_split: [2, 5, 10]
+      min_samples_leaf: [1, 2, 4, 8]
+
+  random_forest:
+    enabled: true
+    params:
+      n_estimators: 300
+      random_state: 42
+      n_jobs: -1
+    param_grid:
+      max_depth: [null, 10]
+      min_samples_leaf: [1, 2, 4]
+      max_features: [1.0, 0.5, sqrt]
+
+# -----------------------------------------------------------------------------
+# 5. Đánh giá
+# -----------------------------------------------------------------------------
+evaluation:
+  permutation_repeats: 10     # số lần hoán vị khi tính độ quan trọng đặc trưng
+
+# -----------------------------------------------------------------------------
+# Chế độ chạy nhanh: `python main.py --quick` (kiểm tra code, CI). Ghi đè các mục ở trên.
+# -----------------------------------------------------------------------------
+quick_mode:
+  cv:
+    n_splits: 3
+  models:
+    mlp:
+      params:
+        max_epochs: 60
+        patience: 10
+      param_grid:
+        hidden_layers: [[32, 16]]
+        dropout: [0.1]
+        learning_rate: [0.003]
+    decision_tree:
+      param_grid:
+        max_depth: [4, null]
+    random_forest:
+      params:
+        n_estimators: 50
+      param_grid:
+        max_depth: [null]
+  evaluation:
+    permutation_repeats: 3

@@ -1,0 +1,12 @@
+{
+  // VS Code sẽ gợi ý cài các extension này khi mở project
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "ms-toolsai.jupyter",
+    "charliermarsh.ruff",
+    "mechatroner.rainbow-csv",
+    "redhat.vscode-yaml"
+  ]
+}

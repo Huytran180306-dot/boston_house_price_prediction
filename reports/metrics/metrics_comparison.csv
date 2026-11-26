@@ -1,0 +1,5 @@
+model,display_name,MSE,RMSE,MAE,MAPE,R2,CV_RMSE_mean,CV_RMSE_std,CV_R2_mean,train_time_s,rank_test_RMSE
+mlp,MLP (PyTorch),17.3752,4.1684,2.2728,9.8607,0.8298,3.4095,0.3789,0.8444,0.9921,1
+random_forest,Random Forest,18.6621,4.32,2.3179,9.9752,0.8172,3.1878,0.3582,0.8711,0.3266,2
+linear_regression,Linear Regression,26.7675,5.1737,3.2435,13.1423,0.7378,4.1693,0.3252,0.778,0.0085,3
+decision_tree,Decision Tree,31.8291,5.6417,3.3822,16.3537,0.6883,4.108,0.8584,0.7868,0.0091,4
